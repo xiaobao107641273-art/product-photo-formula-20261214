@@ -7,5 +7,9 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 const formula =
   "Swap only [PRODUCT], [COLOR] and [BACKGROUND]: studio e-commerce photo of [PRODUCT] in [COLOR], centered on a seamless curved [BACKGROUND] backdrop, eye-level three-quarter view, 85mm lens, f/8, large softbox upper-left, white bounce card right, one soft shadow beneath, true color, crisp label, clean edges, no hands, no props, no added text, no harsh reflections, square crop, product fills 80% of frame. Example: matte sage 350ml ceramic mug on warm ivory #F4F1EA, handle right, no steam.";
+// Gate: entry.txt must be 1..780 chars and the brief caps it at 120 words.
+if (formula.length > 780 || formula.split(/\s+/).length > 120) {
+  throw new Error("formula over gate limits");
+}
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", formula, "utf8");
